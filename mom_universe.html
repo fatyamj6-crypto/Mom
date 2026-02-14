@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Mom 🌌💖</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Segoe UI', sans-serif;
+    background: radial-gradient(circle at bottom, #020111, #000000 80%);
+    color:white;
+}
+
+/* Stars */
+.star{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 10px white;
+    cursor:pointer;
+    transition:0.3s;
+}
+.star:hover{
+    transform:scale(2);
+    box-shadow:0 0 20px #fff;
+}
+
+/* Center */
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+h1{
+    font-size:30px;
+    color:#ff7acb;
+    text-shadow:0 0 20px #ff4fa3;
+}
+
+/* Popup */
+#popup{
+    position:absolute;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(6px);
+    padding:15px 25px;
+    border-radius:15px;
+    display:none;
+    font-size:18px;
+    box-shadow:0 0 20px rgba(255,0,150,0.6);
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 2s linear forwards;
+}
+
+@keyframes float{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-100px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+<h1>🌌 Mom, You Are My Universe 💖</h1>
+<p>Click the stars ⭐</p>
+</div>
+
+<div id="popup"></div>
+
+<audio id="music">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9bfc02.mp3?filename=beautiful-piano-ambient-110624.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const messages = [
+"Mom 💖 thank you for everything you do for me.",
+"كنبغيك بزاف مّاما 💕",
+"You are the light of my life ✨",
+"نتي أحن قلب فالدنيا 💖",
+"My safe place is you 🌸",
+"شكراً حيت ربيتيّني 🤍",
+"You are my strength and my happiness 🌹",
+"نتي النور ديالي 🌟",
+"I love you forever Mom 💞",
+"الله يحفظك ليا يا ماما 🤲",
+"You are my whole universe 🌌💖"
+];
+
+let musicStarted=false;
+
+/* Create stars */
+for(let i=0;i<60;i++){\n    const star=document.createElement("div");\n    star.className="star";\n    star.style.left=Math.random()*100+"vw";\n    star.style.top=Math.random()*100+"vh";\n
+    star.onclick=()=>{\n        const msg = messages[Math.floor(Math.random()*messages.length)];\n        const popup=document.getElementById("popup");\n        popup.innerHTML=msg;\n        popup.style.display="block";\n
+        if(!musicStarted){\n            document.getElementById("music").play();\n            musicStarted=true;\n        }\n
+        createHearts(star);\n
+        setTimeout(()=>popup.style.display="none",3000);\n    };\n
+    document.body.appendChild(star);\n}\n
+/* Hearts effect */\nfunction createHearts(star){\n    for(let i=0;i<5;i++){\n        const heart=document.createElement("div");\n        heart.className="heart";\n        heart.innerHTML="💖";\n        heart.style.left=star.style.left;\n        heart.style.top=star.style.top;\n        document.body.appendChild(heart);\n        setTimeout(()=>heart.remove(),2000);\n    }\n}\n\n/* Shooting star */\nfunction shootingStar(){\n    const s=document.createElement("div");\n    s.style.position="absolute";\n    s.style.width="2px";\n    s.style.height="2px";\n    s.style.background="white";\n    s.style.boxShadow="0 0 10px white";\n    s.style.left=Math.random()*100+"vw";\n    s.style.top="0";\n    s.style.opacity="1";\n    s.style.transform="rotate(45deg)";\n    s.style.transition="1s linear";\n
+    document.body.appendChild(s);\n
+    setTimeout(()=>{\n        s.style.top="100vh";\n        s.style.left=(Math.random()*100)+"vw";\n        s.style.opacity="0";\n    },50);\n
+    setTimeout(()=>s.remove(),1200);\n}\n\nsetInterval(shootingStar,4000);\n\n</script>
+
+</body>
+</html>
